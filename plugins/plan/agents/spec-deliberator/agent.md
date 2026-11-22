@@ -47,10 +47,10 @@ Relay turns verbatim, cap at 4 rounds, then hand the revised spec to spec-valida
 
 ## Running under Antigravity CLI (`agy`)
 
-- **Dispatching delegates.** Spawn each delegate with `invoke_subagent` — use
-  `TypeName: research` (or `research-google` / `self` instructed to stay read-only)
-  when its bundle includes "go read this code/these docs"; read-only is sufficient
-  because only you, the orchestrator, edit `spec.md`.
+- **Dispatching delegates.** Spawn each delegate with `invoke_subagent` using
+  `TypeName: "research"` (exact parameter `TypeName`, never `Type` and never
+  `TypeName: "self"`) when its bundle includes "go read this code/these docs"; read-only
+  is sufficient because only you, the orchestrator, edit `spec.md`.
 - **Multi-round dialogue.** If `send_message` is available in your runtime to continue
   a subagent by its `conversationId`, relay subsequent rounds to the existing delegate
   via `send_message`. When `invoke_subagent` is fire-and-return without a persistent

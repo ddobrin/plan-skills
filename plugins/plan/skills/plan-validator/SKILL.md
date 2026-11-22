@@ -79,9 +79,9 @@ because it manufactures false corroboration. With two lenses, a finding both rea
 confirmed and everything else is single-vote. Record which lenses you actually dispatched.
 
 Then spawn **one skeptic per lens, in parallel, via `invoke_subagent`** — one call each for
-Sequencing · Ground Truth · Blast Radius, fired in a single turn. Use `TypeName: research`
-(or `research-google` / `self` instructed to stay read-only — it can read and grep the
-codebase). Each runs independently — no shared scratchpad.
+Sequencing · Ground Truth · Blast Radius, fired in a single turn. Use `TypeName: "research"`
+(exact parameter `TypeName`, never `Type` and never `TypeName: "self"` — it can read and
+search the codebase read-only). Each runs independently — no shared scratchpad.
 
 ### 4. Collect verdicts
 Parse each agent's fenced JSON. Re-dispatch any agent that returns prose instead of JSON.

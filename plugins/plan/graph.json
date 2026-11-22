@@ -350,6 +350,12 @@
       "when": "always"
     },
     {
+      "from": "request",
+      "to": "product-owner",
+      "when": "optional",
+      "label": "skip research"
+    },
+    {
       "from": "research",
       "to": "product-owner",
       "when": "always"

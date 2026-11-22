@@ -117,10 +117,10 @@ load-bearing — keep them verbatim.
 Turns are **sequential, not parallel** — delegate 2 must see delegate 1's utterance, or
 proposals oscillate instead of converging.
 
-- Spawn delegate 1 via `invoke_subagent` using `TypeName: research` (or
-  `research-google` / `self` instructed to stay read-only — it must read and grep the
-  codebase). Its first turn includes an **investigation phase**: deep-read the territory
-  *before* speaking. Parse its JSON turn.
+- Spawn delegate 1 via `invoke_subagent` using `TypeName: "research"` (exact parameter
+  `TypeName`, never `Type` and never `TypeName: "self"` — it must read the codebase
+  read-only). Its first turn includes an **investigation phase**: deep-read the
+  territory *before* speaking. Parse its JSON turn.
 - Spawn delegate 2 with its own prompt **plus the transcript so far** (verbatim), then
   delegate 3.
 - Track `current_proposal` as a **versioned plan edit list** (v1, v2, …): reorders,

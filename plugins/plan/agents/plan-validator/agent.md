@@ -42,9 +42,10 @@ triage the single-vote tail, and write the review to
 ## Running under Antigravity CLI (`agy`)
 
 - **Dispatching skeptics.** Spawn the 3 skeptics with `invoke_subagent` using
-  `TypeName: research` (or `research-google` / `self` instructed to stay read-only —
-  skeptics read and grep the codebase but never modify it). Fire all three in parallel;
-  the runs must be independent (no shared scratchpad).
+  `TypeName: "research"` (exact parameter `TypeName`, never `Type` and never
+  `TypeName: "self"` — `self` inherits this orchestrator prompt; `research` reads and
+  greps the codebase read-only without modifying it). Fire all three in parallel; the
+  runs must be independent (no shared scratchpad).
 - **One prompt per lens.** Each skeptic gets the **Shared Preamble**, then its own
   **Lens** section, then the **Shared Tail**. Never dispatch the same prompt to all
   three: copies of one prompt on one model produce correlated errors and manufacture

@@ -888,7 +888,7 @@ class TestValidateContracts(unittest.TestCase):
         order = {n["id"]: i for i, n in enumerate(self.graph["nodes"])}
         feedback = [e for e in self.graph["edges"] if order[e["to"]] < order[e["from"]]]
         self.assertEqual(len(self.graph["nodes"]), 16)
-        self.assertEqual(len(self.graph["edges"]), 25)
+        self.assertEqual(len(self.graph["edges"]), 26)
         self.assertEqual(len(feedback), 6)
         self.assertEqual(len(self.graph["gates"]), 2)
         self.assertEqual(len(self.graph["invariants"]), 5)

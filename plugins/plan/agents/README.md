@@ -426,8 +426,8 @@ To run cleanly under the Antigravity CLI harness, the original Claude Code skill
 | `model:` / `color:` / `tools:` frontmatter | `model:` and `color:` are dropped (model is chosen via `/model` or `invoke_subagent`); `tools:` is mapped to explicit Antigravity tool names (`view_file`, `write_to_file`, `replace_file_content`, `multi_replace_file_content`, `list_dir`, `find_by_name`, `grep_search`, `run_command`, `invoke_subagent`, `send_message`) alongside `mainAgent: true` and `subagent: true`. |
 | `initialPrompt:` field | Folded into a leading `## On activation` body section in `agent.md`. |
 | `<example>` / `<commentary>` in `description` | Stripped to reduce context noise. |
-| `subagent_type: "general-purpose"` skeptic dispatch | Invokes subagent with `TypeName: research` (or `research-google` / `self`) for read-only skeptics/delegates. |
-| Named dispatch (supervisor → `architect`, etc.) | Two-tier fallback: target the same-named custom agent if the harness allows, else `invoke_subagent` (`TypeName: self`) seeded with the role charter (mission + constraints) and target file paths. |
+| `subagent_type: "general-purpose"` skeptic dispatch | Invokes subagent with `TypeName: "research"` for read-only skeptics/delegates (passing the diff in-prompt for `implementation-validator`, or registering a read-only skeptic via `define_subagent` if shell access is needed). |
+| Named dispatch (supervisor → `architect`, etc.) | Invokes the same-named custom agent via `invoke_subagent(TypeName: "<role>")`, falling back to `define_subagent` if a custom agent is not registered (never un-overridden `TypeName: "self"`, which inherits `supervisor`'s activation prompt). |
 | `SendMessage` across deliberation rounds | Continues the running delegate via `send_message` (`Recipient: "<conversationID>"`), or simulates a persistent channel by re-invoking the delegate each round with the **full verbatim transcript**. |
 | `AskUserQuestion` tool | Prompts the user directly inline. |
 | `${CLAUDE_PLUGIN_ROOT}/skills/<name>/assets/...` | Assets **bundled directly within each visual agent's subdirectory** (`assets/template.html` + `references/*.md`) and resolved relatively. |
@@ -447,6 +447,6 @@ To run cleanly under the Antigravity CLI harness, the original Claude Code skill
 
 ## Open Risks & Considerations
 
-- **Named Agent Dispatch:** Explicit custom-agent dispatch (e.g., `supervisor` calling `architect`) is supported when the custom agents are registered; the dispatching agents also carry a two-tier fallback (attempting named invocation, falling back to an inline-seeded `invoke_subagent` with `TypeName: self`).
+- **Named Agent Dispatch:** Explicit custom-agent dispatch (e.g., `supervisor` calling `architect`) uses `invoke_subagent(TypeName: "<role>")` when the custom agents are registered; if unavailable, register the role via `define_subagent` rather than falling back to `TypeName: "self"` (which inherits the caller's system prompt).
 - **Deliberators Across Rounds:** When continuing delegates via full-transcript re-invocation rather than `send_message`, delegates re-read their assigned scope each round. Keep territories narrow and respect the hard 4-round cap.
 - **Asset Parity:** The bundled `assets/` and `references/` in `plugins/plan/agents/visual-*/` are byte-for-byte copies of those in `plugins/plan/skills/visual-*/`. If the skill templates are updated, keep the agent copies synchronized to prevent drift.

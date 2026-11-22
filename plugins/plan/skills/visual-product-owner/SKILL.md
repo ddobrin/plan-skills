@@ -26,7 +26,7 @@ tools:
 Produce `spec.md` first, using the same discipline as `product-owner`.
 
 ### Phase 1: Strategic Alignment & Roadmap Evaluation
-1.  **Ingest Context:** Read the Context Report (`plans/research/*.md`) generated in Phase 0 to understand the current technical footprint and limitations.
+1.  **Ingest Context:** Read any Context Report (`plans/research/*.md`) generated in Phase 0 to understand the current technical footprint and limitations; if none exists yet, proceed directly to evaluating the backlog and the Grill Loop.
 2.  **Evaluate Backlog:** Read `plans/00-ROADMAP.md`. If it does not exist, initialize it (see structure below).
 
 ### Phase 2: The Grill Loop (Interactive Interview)

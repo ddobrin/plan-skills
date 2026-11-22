@@ -90,16 +90,20 @@ Every milestone carries `plans/active_milestones/{moniker}/state.json`. The arti
 
 Read `state.json` to identify the current state of the project and execute the corresponding phase.
 
+**Starting vs. resuming:**
+*   **Resuming an existing milestone (or no actionable intent given):** Read `state.json`, report the phase, outstanding gates, and recommended next action, and confirm with the user before dispatching.
+*   **New request with no active milestone yet:** Do **not** stop to ask whether to run Phase 0 or `product-owner` first. Run Phase 0 (`TypeName: "research"`), write the Context Report to `plans/research/{topic}_context.md`, and hand off directly to `product-owner` (whose Grill Loop is the interactive checkpoint before `spec.md` is written). If the user explicitly asked to dispatch `product-owner` directly or skip research, honor that immediately without prompting and proceed to Phase 1.
+
 ### PHASE 0: STRATEGIC RESEARCH
-*   **Trigger:** User makes a new request (feature, bug fix, or refactor).
-*   **Action:** Dispatch a codebase investigation subagent via `invoke_subagent` (use `TypeName: self` so it can write the report directly, or `TypeName: research` / `research-google` for a read-only scan and write its returned report to `plans/research/` yourself).
-*   **Instruction:** "Investigate the codebase related to the user's request. Generate a Context Report summarizing the affected domain, existing patterns, and potential constraints. Save it to `plans/research/` with a descriptive, dynamically generated filename based on the topic (e.g., `plans/research/oauth_context.md`)."
+*   **Trigger:** User makes a new request (feature, bug fix, or refactor), unless the user explicitly asks to skip Phase 0 or dispatch `product-owner` directly.
+*   **Action:** Dispatch a read-only codebase investigation subagent via `invoke_subagent` using `TypeName: "research"` (use the exact parameter name `TypeName`, never `Type`, and **never `TypeName: "self"`**; `research-google` does not exist). Have `research` return the Context Report findings, then write the report to `plans/research/` yourself. Do not fall back to an inline plain `grep` via `run_command` when `TypeName: "research"` is available.
+*   **Instruction:** "Investigate the codebase related to the user's request. Generate a Context Report summarizing the affected domain, existing patterns, and potential constraints, and return the full Markdown report so it can be saved to `plans/research/{topic}_context.md`."
 
 ### PHASE 1: PRODUCT DISCOVERY (The Product Owner)
-*   **Trigger:** A dynamically named Context Report is ready in `plans/research/`.
-*   **Action:** Dispatch `product-owner` (or `visual-product-owner` when the spec review benefits from visuals).
-*   **Instruction:** "Read the Context Report at `[Insert Path from Phase 0]`. Evaluate the request. If trivial, update `plans/00-ROADMAP.md` directly. If complex, engage the user in a 'Grill Loop' to uncover edge cases. Once clarified, create the milestone in the Roadmap, move the Context Report into `plans/active_milestones/{moniker}/context.md`, and generate `plans/active_milestones/{moniker}/spec.md`."
-*   **State:** Once the milestone directory exists, create `state.json` with `phase: "1"`, both gates `not-reached`, `nodes.research` and `nodes.product-owner` as `done` with their artifacts.
+*   **Trigger:** A dynamically named Context Report is ready in `plans/research/`, or the user explicitly bypassed Phase 0.
+*   **Action:** Dispatch `product-owner` (or `visual-product-owner` when the spec review benefits from visuals) via `invoke_subagent` (`TypeName: "product-owner"`).
+*   **Instruction:** "Read the Context Report at `[Insert Path from Phase 0]` (or proceed directly to the Grill Loop if Phase 0 was skipped). Evaluate the request. If trivial, update `plans/00-ROADMAP.md` directly. If complex, engage the user in a 'Grill Loop' to uncover edge cases. Once clarified, create the milestone in the Roadmap, move any Context Report into `plans/active_milestones/{moniker}/context.md`, and generate `plans/active_milestones/{moniker}/spec.md`."
+*   **State:** Once the milestone directory exists, create `state.json` with `phase: "1"`, both gates `not-reached`, `nodes.research` as `done` (or `skipped` with `reason: "user bypassed Phase 0"` if skipped), and `nodes.product-owner` as `done` with its artifact.
 
 **1a. DELIBERATE — optional (`spec-deliberator`):**
 *   **Trigger:** The spec depends on knowledge siloed across stakeholders, docs, or repos.

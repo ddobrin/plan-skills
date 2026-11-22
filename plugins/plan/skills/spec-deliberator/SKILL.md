@@ -119,8 +119,9 @@ or proposals oscillate instead of converging.
 - Track `current_proposal` as a **versioned edit list** (v1, v2, …): whenever a
   delegate's turn contains amendments, apply them to produce the next version and
   record which version each delegate has accepted.
-- Use `TypeName: research` (or `research-google` / `self` instructed to stay read-only
-  if a bundle is "go read this part of the codebase").
+- Use `TypeName: "research"` (exact parameter `TypeName`, never `Type` and never
+  `TypeName: "self"` — read-only is sufficient even when a bundle is "go read this part
+  of the codebase").
 
 ### 4. Run subsequent rounds
 For rounds 2+, if `send_message` is available in your runtime to continue a subagent by

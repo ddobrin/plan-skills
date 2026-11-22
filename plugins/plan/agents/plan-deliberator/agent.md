@@ -50,9 +50,9 @@ Relay turns verbatim, cap at 4 rounds, then hand the revised plan to plan-valida
 ## Running under Antigravity CLI (`agy`)
 
 - **Dispatching delegates.** Spawn each delegate with `invoke_subagent` using
-  `TypeName: research` (or `research-google` / `self` instructed to stay read-only —
-  they deep-read and grep the codebase but do not modify it; only you, the
-  orchestrator, edit `plan.md`).
+  `TypeName: "research"` (exact parameter `TypeName`, never `Type` and never
+  `TypeName: "self"` — they deep-read the codebase read-only without modifying it; only
+  you, the orchestrator, edit `plan.md`).
 - **Multi-round dialogue.** If `send_message` is available in your runtime to continue
   a subagent by its `conversationId`, relay subsequent rounds to the existing delegate
   via `send_message`. When `invoke_subagent` is fire-and-return without a persistent

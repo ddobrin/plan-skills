@@ -42,10 +42,10 @@ which lenses agreed, triage the single-vote tail, and write the review to
 ## Running under Antigravity CLI (`agy`)
 
 - **Dispatching skeptics.** Spawn the 3 skeptics with `invoke_subagent` using
-  `TypeName: research` (or `research-google` / `self` instructed to stay read-only —
-  they attack the spec's language and may read any referenced files, but never modify
-  source). Fire all three in parallel; the runs must be independent (no shared
-  scratchpad).
+  `TypeName: "research"` (exact parameter `TypeName`, never `Type` and never
+  `TypeName: "self"` — `self` inherits this orchestrator prompt; `research` stays
+  read-only, may read any referenced files, and never modifies source). Fire all three
+  in parallel; the runs must be independent (no shared scratchpad).
 - **One prompt per lens.** Each skeptic gets the **Shared Preamble**, then its own
   **Lens** section, then the **Shared Tail**. Never dispatch the same prompt to all
   three: copies of one prompt on one model produce correlated errors and manufacture

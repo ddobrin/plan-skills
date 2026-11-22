@@ -93,12 +93,13 @@ neither of the others is given. If you cannot name one for a lens, merge it and 
 With two lenses, a finding both reach is confirmed and everything else is single-vote.
 Record which lenses you actually dispatched.
 
-Then spawn **one skeptic per lens, in parallel, via `invoke_subagent`** — one call each for
-Claim vs. Reality · Failure Paths · Blast Radius, fired in a single turn — using
-`TypeName: self` (instructed to stay strictly read-only so they can run
-`git diff`/`git rev-parse` and read files) or `TypeName: research` / `research-google`
-(passing the diff if shell access is unavailable to them). Independent runs, no shared
-scratchpad.
+Then capture the diff (`git diff BASE..HEAD`, or `git diff HEAD` plus untracked files
+from `git status --short`) once up front and spawn **one skeptic per lens, in parallel,
+via `invoke_subagent`** — one call each for Claim vs. Reality · Failure Paths · Blast
+Radius, fired in a single turn — using `TypeName: "research"` and passing the diff and
+changed/untracked file paths in each prompt (or register a read-only skeptic via
+`define_subagent` with `EnableWriteTools: false` if shell access is needed; **never use
+`TypeName: "self"`** or `research-google`). Independent runs, no shared scratchpad.
 
 ### 4. Collect verdicts
 Parse each agent's fenced JSON. Re-dispatch any agent that returns prose.

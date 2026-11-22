@@ -81,8 +81,8 @@ dispatched.
 
 Then spawn **one skeptic per lens, in parallel, via `invoke_subagent`** — one call each for
 Internal Consistency · Missing Requirement · Malicious Compliance, fired in a single turn
-so they run concurrently and independently. Use `TypeName: research` (or `research-google`
-/ `self` instructed to stay read-only if the spec lives in files they must read). Do
+so they run concurrently and independently. Use `TypeName: "research"` (exact parameter
+`TypeName`, never `Type` and never `TypeName: "self"`). Do
 **not** let them share a scratchpad — independence is what makes the vote mean something.
 
 ### 4. Collect verdicts

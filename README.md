@@ -58,7 +58,7 @@ This repository is optimized for **Google Antigravity CLI (AGY CLI)**, providing
 
 The swarm's structure is declared in [`plugins/plan/graph.json`](./plugins/plan/graph.json) rather than described in prose, and checked by tooling:
 
-1. **Declared Topology (`graph.json`):** 16 nodes, 25 edges (19 forward, 6 feedback), 2 human gates, and 5 invariants. The lifecycle diagram above is generated from it, and `graph.py validate` checks it against the skills and agents on disk.
+1. **Declared Topology (`graph.json`):** 16 nodes, 26 edges (20 forward, 6 feedback), 2 human gates, and 5 invariants. The lifecycle diagram above is generated from it, and `graph.py validate` checks it against the skills and agents on disk.
 2. **Declared State (`state.json`):** Every milestone maintains `plans/active_milestones/{moniker}/state.json`. The orchestrator (`supervisor` / `starter`) reads and writes explicit transitions rather than guessing the phase from a directory listing.
 3. **Lens-Partitioned Validator Panels:** The adversarial gates (`spec-validator`, `plan-validator`, `implementation-validator`) each dispatch 3 skeptics across 3 distinct lenses and reading assignments. Copies of one prompt are treated as a defect; a 2-of-3 majority confirms a finding, cross-lens agreement ranks first, and single-vote findings must be triaged.
 4. **Deliberator Asymmetry Preconditions:** The consensus panels (`spec-deliberator`, `plan-deliberator`) run only if the asymmetry test passes (each delegate holds private facts or territory). If the context can be merged into a single prompt, deliberation is refused in favor of centralized revision.

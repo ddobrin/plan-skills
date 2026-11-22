@@ -48,11 +48,15 @@ single-vote tail, and write the review to
 
 ## Running under Antigravity CLI (`agy`)
 
-- **Dispatching skeptics.** Spawn the 3 skeptics with `invoke_subagent` using
-  `TypeName: self` (instructed to stay strictly read-only so they can run
-  `git diff`/`git rev-parse` and read files) or `TypeName: research` /
-  `research-google` (passing the diff if shell access is unavailable to them). Fire all
-  three in parallel; the runs must be independent (no shared scratchpad).
+- **Dispatching skeptics.** Capture the diff (`git diff BASE..HEAD`, or `git diff HEAD`
+  plus untracked files from `git status --short`) once up front, then spawn the 3
+  skeptics in parallel with `invoke_subagent` using `TypeName: "research"` (passing the
+  diff and changed/untracked file paths in each prompt so they can inspect surrounding
+  files read-only without needing shell access). If shell inspection inside a skeptic is
+  explicitly required, register a strictly read-only skeptic via `define_subagent` with
+  `EnableWriteTools: false` — **never use `TypeName: "self"`** (which inherits this
+  orchestrator prompt) and never use `research-google` (does not exist in `agy`). The
+  runs must be independent (no shared scratchpad).
 - **One prompt per lens.** Each skeptic gets the **Shared Preamble**, then its own
   **Lens** section, then the **Shared Tail**. Never dispatch the same prompt to all
   three: copies of one prompt on one model produce correlated errors and manufacture
