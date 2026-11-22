@@ -7,17 +7,17 @@ Legacy modernization and clean-room domain extraction agents for **Google Antigr
 
 ## Included Agents
 
-### `reverse_engineer` — DDD Reverse Engineer & Domain Analyst
-Deconstructs existing applications, data stores, schemas, batch jobs, and visual assets into a stack-agnostic **Open Knowledge Format (`okf/`)** bundle (OKF v0.3) designed for clean-room modernization.
+### `reverse_engineer` — DDD Reverse Engineer & Business Domain Analyst
+Deconstructs existing applications, data stores, schemas, batch jobs, and visual assets into a strictly code-free, implementation-free **Open Knowledge Format (`okf/`)** business domain bundle (OKF v0.3) designed for clean-room modernization—containing zero file references, code symbols, or implementation/framework/language details while retaining DB table names, column names, keys, and engine-agnostic schemas.
 
 - **Adapted from:** [`jjdelorme/plan-commands/agents/reverse_engineer/agent.md`](https://github.com/jjdelorme/plan-commands/blob/main/agents/reverse_engineer/agent.md)
 - **Produces:** `okf/` bundle containing:
-  - `okf/index.md` — Tier 1 progressive-disclosure catalog (`okf_version: "0.3"`), system overview, and Mermaid architecture diagram.
-  - `okf/log.md` — Chronological extraction and verification log.
-  - Tier 2 self-contained `kebab-case.md` concept files (Bounded Contexts, Aggregates, Capabilities with executable Gherkin scenarios, Schemas/Lookups, and Attested Computations) with per-claim provenance footnotes (`[^source]`).
-- **Four Laws:** Clean-Room Zero-Assumption Rule, Implementation-Agnostic DDD Extraction, Two-Tier Progressive Disclosure, and Cross-Artifact Reconciliation.
-- **Built-In Verification Pass:** Defines and invokes a clean-context, read-only reviewer subagent (passing only source and `okf/` paths) to audit completeness, clean-room compliance, Gherkin coverage, and OKF v0.3 conformance, remediating up to 2 passes before stamping `verified` metadata.
-- **Constraints:** Read-only on application code (writes exclusively under `okf/`); no invented rules or silent omissions; no Git operations (`commit`, `tag`, `push`).
+  - `okf/index.md` — Tier 1 progressive-disclosure catalog (`okf_version: "0.3"`), business-domain system overview, and Mermaid architecture diagram.
+  - `okf/log.md` — Chronological extraction and verification log (zero file or implementation references).
+  - Tier 2 self-contained `kebab-case.md` concept files (Bounded Contexts, Aggregates, Capabilities with executable Gherkin scenarios in Ubiquitous Language, Database Schemas, Data Structures, Reference Data, and Business Calculations) with per-claim provenance footnotes (`[^source]`) referencing non-code domain scope descriptors.
+- **Four Laws:** Clean-Room Zero-Assumption Rule, Strictly Code-Free Business Domain & Schema Extraction (DDD Lens), Two-Tier Progressive Disclosure, and Cross-Artifact Reconciliation.
+- **Built-In Verification Pass:** Defines and invokes a clean-context, read-only reviewer subagent (passing only source and `okf/` paths) to audit completeness, code-free & implementation-free purity (zero leakage), clean-room zero-assumption bar, Gherkin coverage & reconciliation, and OKF v0.3 conformance, remediating up to 2 passes before stamping `verified` metadata.
+- **Constraints:** Read-only on application code (writes exclusively under `okf/`); strictly code-free business domain output (DB table/column names, keys, and engine-agnostic schemas permitted); no invented rules or silent omissions; no Git operations (`commit`, `tag`, `push`).
 
 ---
 
