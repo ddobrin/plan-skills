@@ -13,6 +13,7 @@ description: >-
 tools:
   - run_command
   - invoke_subagent
+  - define_subagent
   - view_file
   - write_to_file
   - replace_file_content
@@ -55,7 +56,7 @@ single-vote tail, and write the review to
   files read-only without needing shell access). If shell inspection inside a skeptic is
   explicitly required, register a strictly read-only skeptic via `define_subagent` with
   `EnableWriteTools: false` — **never use `TypeName: "self"`** (which inherits this
-  orchestrator prompt) and never use `research-google` (does not exist in `agy`). The
+  orchestrator prompt). The
   runs must be independent (no shared scratchpad).
 - **One prompt per lens.** Each skeptic gets the **Shared Preamble**, then its own
   **Lens** section, then the **Shared Tail**. Never dispatch the same prompt to all
@@ -299,7 +300,7 @@ Your final message MUST be exactly one fenced JSON block and nothing else, match
       "correctedSeverity": "critical|high|medium|low",
       "attack": "the input/sequence/edge case that triggers it",
       "evidence": "file:line and the specific code that proves it",
-      "reasoning": "why it breaks (or, if isReal=false, why it does not)",
+      "explanation": "concise technical explanation of why it breaks (or, if isReal=false, why it does not)",
       "fix": "concrete remediation"
     }
   ],
@@ -335,7 +336,7 @@ Your final message MUST be exactly one fenced JSON block and nothing else, match
   "correctedSeverity": "critical|high|medium|low",
   "attack": "the input/sequence you used to break it (or tried, if not refuted)",
   "evidence": "file:line proving the refutation (or proving robustness)",
-  "reasoning": "why the claim fails or holds, citing the actual code"
+  "explanation": "concise technical explanation of why the claim fails or holds, citing the actual code"
 }
 ```
 
@@ -390,7 +391,7 @@ empty (`_None._`).
 - **Location:** `{file}:{location}`
 - **Attack:** {input/sequence/edge case}
 - **Evidence:** `{file:line}` — {specific code}
-- **Why it breaks:** {reasoning}
+- **Why it breaks:** {explanation}
 - **Fix:** {concrete remediation}
 
 ## Severity Calibration

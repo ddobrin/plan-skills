@@ -308,7 +308,7 @@ record which lenses agreed, and rank cross-lens agreement above same-lens repeti
 
 ## The Review Document (write verbatim to plan-validation.md)
 
-Use `date +%Y-%m-%d`. Severity icons: 🔴 high · 🟠 medium · 🟡 low. Lead with the
+Use the current date (`YYYY-MM-DD`). Severity icons: 🔴 high · 🟠 medium · 🟡 low. Lead with the
 First domino. Every confirmed finding must carry `file:line` evidence. Keep every
 section, even when empty (`_None._`).
 

@@ -232,8 +232,8 @@ Convergence = all delegates' accepted version equals the latest version.
 ## The Deliberation Record
 
 Written in step 6 to `plans/active_milestones/{moniker}/deliberations/spec-deliberation.md`.
-A reader should understand what changed and *why* without opening any transcript. Use
-`date +%Y-%m-%d` for the date. Keep every section, even when empty (write `_None._`).
+A reader should understand what changed and *why* without opening any transcript. Use the current
+date (`YYYY-MM-DD`). Keep every section, even when empty (write `_None._`).
 
 ```markdown
 # Spec Deliberation — {spec title}

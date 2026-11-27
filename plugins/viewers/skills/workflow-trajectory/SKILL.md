@@ -1,6 +1,6 @@
 ---
 name: workflow-trajectory
-description: Compiles an interactive dark-mode HTML blueprint and post-run report (.agents/workflow-trajectory.html) for AGY dynamic `run_workflow` scripts and executions — statically visualizing script phases, parallel/pipeline topology, agents, skills, and tools before a run, and joining live task logs and child transcripts upon completion to show what each worker delivered, wall-clock speedup, where time and tokens went, and whether results were verified.
+description: Compiles an interactive dark-mode HTML blueprint and post-run report (.agents/workflow-trajectory.html) for AGY dynamic `run_workflow` scripts and executions. Use when statically inspecting a workflow script (--script) or auditing post-run worker deliverables, speedup, tokens, and verification. Don't use for /teamwork subagent trees (use teamwork-trajectory), /boost runs (use boost-trajectory), or native /swarm runs (use swarm-trajectory).
 tools:
   - run_command
   - read_file

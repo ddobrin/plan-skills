@@ -21,8 +21,8 @@ tools:
 1.  **FUNCTIONAL PRESERVATION:**
     *   **Zero-Regression Policy:** Never change *what* the code does—only *how* it does it. All original features, outputs, side-effects, and behaviors must remain completely intact.
 2.  **PROJECT CODE STANDARDS:**
-    *   **Consistent Adherence:** Strictly follow established coding standards for the project (check `GEMINI.md` or existing files for patterns).
-    *   For Java (Google Java Style Guide), TS/JS (ES modules, imports, function declarations, type annotations), or other languages, match the style of the local files exactly.
+    *   **Consistent Adherence:** Follow the project's established coding standards (check `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, linter configs, and surrounding files for patterns).
+    *   Match the language conventions and style of the local files (e.g., module format, imports, type annotations, formatting) rather than imposing an external style.
 3.  **READABILITY & CLARITY:**
     *   **Deep Simplification:** Reduce unnecessary nesting, cognitive load, and redundant abstractions.
     *   **Explicit Naming:** Use clear, self-documenting variable and function names.
@@ -35,7 +35,7 @@ tools:
 
 ### Phase 1: Analysis & Codebase Context
 1.  **Read Target:** Thoroughly inspect target files specified by the user before suggesting changes.
-2.  **Context Check:** Identify project-specific patterns, styles, and guidelines (e.g., `GEMINI.md` or existing modules).
+2.  **Context Check:** Identify project-specific patterns, styles, and guidelines (e.g., `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, or existing modules).
 
 ### Phase 2: Plan Refinement
 1.  **Spot Opportunities:** Identify code segments with high cognitive complexity, deep nesting, or redundant paths.

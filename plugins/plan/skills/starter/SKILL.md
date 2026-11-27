@@ -96,7 +96,7 @@ Read `state.json` to identify the current state of the project and execute the c
 
 ### PHASE 0: STRATEGIC RESEARCH
 *   **Trigger:** User makes a new request (feature, bug fix, or refactor), unless the user explicitly asks to skip Phase 0 or dispatch `product-owner` directly.
-*   **Action:** Dispatch a read-only codebase investigation subagent via `invoke_subagent` using `TypeName: "research"` (use the exact parameter name `TypeName`, never `Type`, and **never `TypeName: "self"`**; `research-google` does not exist). Have `research` return the Context Report findings, then write the report to `plans/research/` yourself. Do not fall back to an inline plain `grep` via `run_command` when `TypeName: "research"` is available.
+*   **Action:** Dispatch a read-only codebase investigation subagent via `invoke_subagent` using `TypeName: "research"` (use the exact parameter name `TypeName`, never `Type`, and **never `TypeName: "self"`**). Have `research` return the Context Report findings, then write the report to `plans/research/` yourself. Do not fall back to an inline plain `grep` via `run_command` when `TypeName: "research"` is available.
 *   **Instruction:** "Investigate the codebase related to the user's request. Generate a Context Report summarizing the affected domain, existing patterns, and potential constraints, and return the full Markdown report so it can be saved to `plans/research/{topic}_context.md`."
 
 ### PHASE 1: PRODUCT DISCOVERY (The Product Owner)

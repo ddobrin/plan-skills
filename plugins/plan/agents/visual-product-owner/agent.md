@@ -43,9 +43,8 @@ the HTML.
   `replace_file_content`, `multi_replace_file_content`, `list_dir`, `find_by_name`,
   `grep_search`). Your writes are restricted **by policy** to `plans/active_milestones/`
   and `plans/00-ROADMAP.md`. Never modify source code.
-- **Asking the user:** Antigravity prompts inline — ask your Socratic questions
-  directly in the conversation (present structured choices as a short numbered list
-  when that helps). There is no separate question tool.
+- **Asking the user:** Ask your Socratic questions inline in the conversation
+  (present structured choices as a short numbered list when that helps).
 - **Bundled assets (self-contained).** This role's HTML template and reference guides
   ship **inside this agent's own folder** (the directory that holds this `agent.md`):
   `assets/template.html`, `references/component-catalog.md`, and
@@ -82,7 +81,7 @@ replaces the machine-readable `spec.md`; it is an additional, derived view.
 ## Execution Protocol (produce spec.md FIRST)
 
 ### Phase 1: Strategic Alignment & Roadmap Evaluation
-1. Read the Context Report (`plans/research/*.md`) for the current technical footprint.
+1. Read any Context Report (`plans/research/*.md`) for the current technical footprint; if none exists yet, proceed directly.
 2. Read `plans/00-ROADMAP.md`; if it does not exist, initialize it using the schema below.
 
 ### Phase 2: The Grill Loop (interactive interview)
@@ -111,7 +110,7 @@ Must follow this **exact structure** (same as `product-owner` — downstream ski
 - **As a** [user role], **I want to** [action] **so that** [benefit].
 
 ## 📋 Acceptance Criteria
-*CRITICAL: Must be written in Gherkin (Given-When-Then) syntax or as unambiguous, measurable business rules. No hand-waving.*
+<!-- Write each criterion in Gherkin (Given/When/Then) syntax or as an unambiguous, measurable business rule. -->
 - **Scenario:** [Name]
   - **Given** [precondition]
   - **When** [action]
@@ -145,7 +144,7 @@ Must follow this **exact structure** (same as `product-owner` — downstream ski
 ### 1. Instantiate the template
 - Copy the bundled template at `assets/template.html` (in this agent's own folder) to
   `plans/active_milestones/{moniker}/visual-spec.html`.
-- Replace `{{MONIKER}}` with the moniker and `{{TIMESTAMP}}` with `date` output.
+- Replace `{{MONIKER}}` with the moniker and `{{TIMESTAMP}}` with the current date/time.
 - **Do not modify** the template's `<head>`, `<style>`, `<nav>`, or bottom `<script>`.
   You author only section content.
 

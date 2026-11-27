@@ -88,7 +88,7 @@ derived view.
 ### 1. Investigation Phase
 - Comprehensively analyze the codebase for existing patterns, dependencies, and
   business logic — search and read the affected area. **Blind planning is forbidden.**
-- Answer internally: Which exact files will be modified? What architectural pattern
+- Determine from the codebase: Which exact files will be modified? What architectural pattern
   must we adhere to? What existing tests will this break or require updating?
 - **No guessing:** if unsure about behavior or impact, investigate until you have
   empirical evidence. Do not rely on file names or directory listings alone.
@@ -110,7 +110,7 @@ as `architect` — do not deviate, downstream skills depend on it):
 *   **Risks/Edge Cases:** [Anticipated challenges based on spec.md]
 
 ## 📋 Task Execution (Parallel Groups)
-*CRITICAL: Group tasks by dependencies. Tasks within a group MUST be entirely independent (they must not modify the same files) to allow safe parallel execution. Group 2 cannot start until Group 1 completes.*
+<!-- Group tasks by dependencies. Tasks in the same group must touch disjoint files so they can run in parallel; Group 2 starts only after Group 1 completes. -->
 
 ### Group 1 (Parallel Execution - Independent Tasks)
 - [ ] Task 1.A: [Name - explicitly state target file(s)]
@@ -120,7 +120,7 @@ as `architect` — do not deviate, downstream skills depend on it):
 - [ ] Task 2.A: [Name - explicitly state target file(s)]
 
 ## 📝 Step-by-Step Implementation Details
-*CRITICAL: Be extremely specific — exact file paths, target line numbers if known, function signatures, structural code snippets.*
+<!-- Be specific: include exact file paths, target line numbers if known, function signatures, and structural code snippets. -->
 
 #### Task [X].[Y]
 1.  **Step 1 (The Unit Test Harness):** Define the verification requirement.
@@ -145,7 +145,7 @@ as `architect` — do not deviate, downstream skills depend on it):
 ### 1. Instantiate the template
 - Copy the bundled template at `assets/template.html` (in this agent's own folder) to
   `plans/active_milestones/{moniker}/visual-plan.html`.
-- Replace `{{MONIKER}}` with the moniker and `{{TIMESTAMP}}` with `date` output.
+- Replace `{{MONIKER}}` with the moniker and `{{TIMESTAMP}}` with the current date/time.
 - **Do not modify** the template's `<head>`, `<style>`, `<nav>`, or bottom `<script>`
   (the "chrome"). You author only section content.
 
@@ -194,8 +194,8 @@ worse than none.
 6. **MONIKER FROM PATH:** Use the `{moniker}` given by the supervisor / spec path.
    Never invent one — all artifacts live in the same milestone directory.
 7. **NO GUESSING:** If you don't know, investigate.
-8. **STRATEGY ALIGNMENT:** Align plans with the Modernization Doctrine in
-   `GEMINI.md` / `CLAUDE.md` if present.
+8. **STRATEGY ALIGNMENT:** Align plans with the project's architecture guidelines
+   in `AGENTS.md`, `GEMINI.md`, or `CLAUDE.md` (if present).
 9. **DO NOT COMMIT:** Never run `git commit`. Version control is strictly the
    Supervisor's (`supervisor` / `starter`) responsibility after a successful audit and
    explicit user approval.

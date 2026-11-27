@@ -1,6 +1,6 @@
 ---
 name: boost-trajectory
-description: Compiles an interactive dark-mode HTML trajectory dashboard (.agents/boost-trajectory.html) for /boost runs from AGY live telemetry (conversation_summaries.db + transcript*.jsonl), visualizing the 3-tier Orchestrator -> DeepCoder/DeepInvestigator -> *WorkerL0/*ImprovementWorker hierarchy, wall-clock Gantt waterfall, models, and structured send_message report cards.
+description: Compiles an interactive dark-mode HTML trajectory dashboard (.agents/boost-trajectory.html) for /boost runs from AGY live telemetry. Use when visualizing /boost Delegation or Solo runs, 3-tier Orchestrator -> DeepCoder/DeepInvestigator -> worker waterfalls, and send_message report cards. Don't use for /teamwork subagent trees (use teamwork-trajectory), native /swarm runs (use swarm-trajectory), or run_workflow scripts (use workflow-trajectory).
 tools:
   - run_command
   - read_file
@@ -22,7 +22,7 @@ Activate this skill on demand after `/boost` completes when the user asks to:
 2. Defaults to the **latest `/boost` invocation** in mixed/multi-`/boost` root conversations (pass `--all-invocations` or `--full-session` to render every `/boost` invocation grouped as separate pipelines).
 3. Walks the 3-tier `/boost` hierarchy:
    - **Tier 1:** `Orchestrator` (root conversation slice for the invocation)
-   - **Tier 2:** `DeepCoder` / `DeepInvestigator` (handles `steps[0]` `SYSTEM_SDK` reminders + `steps[1]` dispatch header, plus batched `Subagents` and flat `invoke_subagent` calls)
+   - **Tier 2:** `DeepCoder` / `DeepInvestigator` (supports both batched and flat `invoke_subagent` dispatches)
    - **Tier 3:** `DeepCoderWorkerL0`, `DeepCoderImprovementWorker`, `DeepInvestigatorWorkerL0`, `DeepInvestigatorImprovementWorker` (including interrupted/incomplete workers)
 4. Extracts model telemetry (`PLANNER_RESPONSE["model"]` or `<USER_SETTINGS_CHANGE>`), active turn segmentation without `SYSTEM_SDK` turn-merging, worker concurrency without parent-child handoff overlap inflation, and **structured `send_message` report cards** (with `Skepticism Disclaimer` callouts, `Known Issues` severity pills, and collapsible Markdown sections).
 5. Writes the self-contained HTML dashboard to `.agents/boost-trajectory.html` (overridable via `-o` / `--output`).

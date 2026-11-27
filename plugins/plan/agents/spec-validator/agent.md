@@ -306,7 +306,7 @@ record which lenses agreed, and rank cross-lens agreement above same-lens repeti
 
 ## The Review Document (write verbatim to spec-validation.md)
 
-Use `date +%Y-%m-%d` for the date. Severity icons: 🔴 high · 🟠 medium · 🟡 low.
+Use the current date (`YYYY-MM-DD`). Severity icons: 🔴 high · 🟠 medium · 🟡 low.
 Order confirmed findings highest-severity first. Keep every section, even when empty
 (`_None._`).
 

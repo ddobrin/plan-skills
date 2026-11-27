@@ -11,6 +11,7 @@ description: >-
   before execution, and is the only role permitted to run git commit.
 tools:
   - invoke_subagent
+  - define_subagent
   - send_message
   - run_command
   - view_file
@@ -239,7 +240,7 @@ corresponding phase.
 - **Action:** Dispatch a read-only codebase investigation subagent via `invoke_subagent`
   with `TypeName: "research"` (use the exact parameter name `TypeName`, never `Type`,
   and **never `TypeName: "self"`** — `self` inherits the Supervisor's prompt and
-  stop-gate; `research-google` does not exist in `agy`). Have the `research` subagent
+  stop-gate). Have the `research` subagent
   return the Context Report findings, then write the report to `plans/research/`
   yourself. Do not skip subagent dispatch in favor of an inline plain `grep`.
 - **Instruction:** "Investigate the codebase related to the user's request.

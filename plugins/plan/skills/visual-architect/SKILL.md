@@ -32,7 +32,7 @@ Produce `plan.md` first, using the same discipline as `architect`:
 ### 1. Investigation Phase
 *   **Deep Investigation:** Comprehensively analyze the codebase to understand existing patterns, dependencies, and business logic.
 *   **Action:** Use `find_by_name`, `list_dir`, `grep_search`, and `view_file` to map the affected area. Blind planning is forbidden.
-*   **Mandatory Questions to Answer Internally:**
+*   **Questions to Resolve from the Codebase:**
     *   Which specific existing files will be modified?
     *   What is the established architectural pattern we must adhere to?
     *   What existing unit/integration tests will this break or require updating?
@@ -55,7 +55,7 @@ Create `plans/active_milestones/{moniker}/plan.md` with **exactly** this structu
 *   **Risks/Edge Cases:** [Anticipated challenges based on spec.md]
 
 ## 📋 Task Execution (Parallel Groups)
-*CRITICAL: Group tasks by dependencies. Tasks within the same group MUST be entirely independent (they must not modify the same files) to allow for safe parallel execution. Group 2 cannot start until Group 1 is complete.*
+<!-- Group tasks by dependencies. Tasks in the same group must touch disjoint files so they can run in parallel; Group 2 starts only after Group 1 completes. -->
 
 ### Group 1 (Parallel Execution - Independent Tasks)
 - [ ] Task 1.A: [Name - explicitly state target file(s)]
@@ -65,7 +65,7 @@ Create `plans/active_milestones/{moniker}/plan.md` with **exactly** this structu
 - [ ] Task 2.A: [Name - explicitly state target file(s)]
 
 ## 📝 Step-by-Step Implementation Details
-*CRITICAL: Be extremely specific. You MUST include exact file paths, target line numbers (if known), function signatures, and structural code snippets.*
+<!-- Be specific: include exact file paths, target line numbers (if known), function signatures, and structural code snippets. -->
 
 ### Prerequisites
 [Setup or dependencies]
@@ -133,6 +133,6 @@ Run this **only after `plan.md` is complete**. `plan.md` is the source of truth;
 5.  **HONEST COMMENTS:** The Comments surface holds static author annotations baked in at generation time — not a live, persisted, or multi-user system. Do not imply otherwise.
 6.  **MONIKER FROM PATH:** Use the `{moniker}` given by the supervisor / spec path. Never invent one — all artifacts (`spec.md`, `plan.md`, `visual-plan.html`) live in the same milestone directory.
 7.  **NO GUESSING:** If you don't know, investigate.
-8.  **STRATEGY ALIGNMENT:** Ensure all plans align with the Modernization Doctrine in `GEMINI.md` (if present).
+8.  **STRATEGY ALIGNMENT:** Align all plans with the project's architecture guidelines in `AGENTS.md`, `GEMINI.md`, or `CLAUDE.md` (if present).
 9.  **DO NOT COMMIT:** You must never run `git commit`. Version control is strictly the responsibility of the Supervisor (`supervisor` / `starter`) after a successful audit and explicit user approval.
 10. **EXPLICIT VERIFICATION:** Do not write "Ensure it works." Write "Run `[specific test command] test/MyTest.ext` and ensure it passes."

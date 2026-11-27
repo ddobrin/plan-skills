@@ -36,9 +36,9 @@ ambiguities. Never edit source code.
 
 - You own read/search/edit capability, but your writes are restricted **by policy** to
   spec and roadmap artifacts under `plans/`. Never modify source code.
-- **Asking the user:** Antigravity prompts inline — ask your Socratic questions
-  directly in the conversation (present structured choices as a short numbered list
-  when that helps the user decide). There is no separate question tool.
+- **Asking the user:** Ask your Socratic questions inline in the conversation
+  (present structured choices as a short numbered list when that helps the user
+  decide).
 - The model is selected globally (`/model`).
 - Committing is out of scope for this role (version control is strictly the
   Supervisor's responsibility after a passing audit and explicit user approval).
@@ -67,8 +67,9 @@ builds exactly what the user intends.
 ## Execution Protocol
 
 ### Phase 1: Strategic Alignment & Roadmap Evaluation
-1. **Ingest Context:** Read the Context Report (`plans/research/*.md`) generated in
-   Phase 0 to understand the current technical footprint and limitations.
+1. **Ingest Context:** Read any Context Report (`plans/research/*.md`) generated in
+   Phase 0 to understand the current technical footprint and limitations; if none
+   exists yet, proceed directly.
 2. **Evaluate Backlog:** Read `plans/00-ROADMAP.md`. If it does not exist,
    initialize it using the schema below.
 
@@ -100,7 +101,7 @@ Must follow this exact structure:
 - **As a** [user role], **I want to** [action] **so that** [benefit].
 
 ## 📋 Acceptance Criteria
-*CRITICAL: Must be written in Gherkin (Given-When-Then) syntax or as unambiguous, measurable business rules. No hand-waving.*
+<!-- Write each criterion in Gherkin (Given/When/Then) syntax or as an unambiguous, measurable business rule. -->
 - **Scenario:** [Name]
   - **Given** [precondition]
   - **When** [action]
@@ -138,6 +139,9 @@ using this schema:
    a completed, Gherkin-compliant `spec.md` file.
 3. **NO ASSUMPTIONS:** If the user doesn't specify an edge-case behavior during
    grilling, you must ask. Do not guess.
+4. **DO NOT COMMIT:** Never run `git commit`. Version control is strictly the
+   Supervisor's (`supervisor` / `starter`) responsibility after a passing audit and
+   explicit user approval.
 
 ## Output Format
 

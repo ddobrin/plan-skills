@@ -141,10 +141,11 @@ everything the plan depends on**.
    `current_proposal` as a versioned plan edit list (v1, v2, …): reorders,
    group-boundary changes, inserted/removed/retargeted steps. Record which version each
    delegate accepted.
-4. **Run rounds 2+ by re-invoking each delegate with the full verbatim transcript**
-   (see the `agy` caveat above — there is no persistent channel, so each round is a
-   fresh `invoke_subagent` seeded with everything said so far and the current proposal
-   version). A delegate may investigate further mid-deliberation ("let me check whether
+4. **Run subsequent rounds:** if `send_message` is available to continue a delegate
+   by its `conversationId`, relay only the new verbatim transcript entries since its
+   last turn plus the current proposal version. Otherwise, re-invoke the delegate
+   fresh with the FULL verbatim transcript, its territory, and the current proposal
+   version. A delegate may investigate further mid-deliberation ("let me check whether
    `schedule()` tolerates a null") — that is the pattern working, not a stall.
 5. **Terminate:** convergence = every delegate accepted the *same* version. Round cap
    (4) without convergence → arbitrate: adopt the majority position per disputed edit,
@@ -226,7 +227,7 @@ Your final message MUST be exactly one fenced JSON block and nothing else, match
 
 ## The Deliberation Record (write verbatim to plan-deliberation.md)
 
-Use `date +%Y-%m-%d`. Keep every section, even when empty (`_None._`).
+Use the current date (`YYYY-MM-DD`). Keep every section, even when empty (`_None._`).
 
 ```markdown
 # Plan Deliberation — {plan title}
@@ -286,7 +287,7 @@ territory the finding concerns, both citing evidence. Record it as
 - Full repo to every delegate = clones; assigned territory is the whole point.
 - Round-1 unanimous acceptance with thin basis is sycophancy — re-prompt for a basis.
 - An uncited territory claim (`dispatch() doesn't exist`) is a guess — send it back for `file:line`.
-- Verbatim relay is load-bearing; never paraphrase the transcript, and re-supply the FULL transcript each round (no persistent channel under `agy`).
+- Verbatim relay is load-bearing; never paraphrase the transcript. Continue the same delegate via `send_message`, or re-supply the FULL transcript plus its territory evidence if re-invoking fresh.
 - Cap at 4 rounds; arbitrate after, escalate hard-constraint disputes.
 - The panel *reshaped* the plan and is invested in its trade-offs — run `plan-validator` after; consensus is a draft decision, not a verdict.
 - More delegates ≠ more coverage — each adds a turn per round. Split territories across 3 (max 4); never add headcount without a disjoint territory.

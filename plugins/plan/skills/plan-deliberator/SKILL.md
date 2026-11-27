@@ -246,7 +246,7 @@ Convergence = all delegates' accepted version equals the latest version.
 
 Written in step 6 to `plans/active_milestones/{moniker}/deliberations/plan-deliberation.md`.
 A reader should understand what changed in the plan and *which territory's evidence forced
-it* without opening any transcript. Use `date +%Y-%m-%d` for the date. Keep every
+it* without opening any transcript. Use the current date (`YYYY-MM-DD`). Keep every
 section, even when empty (write `_None._`).
 
 ```markdown

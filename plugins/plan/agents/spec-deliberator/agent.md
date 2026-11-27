@@ -118,10 +118,11 @@ roles: **disjoint bundles, jointly covering everything the spec depends on**.
    `invoke_subagent`; parse its JSON. Spawn delegate 2 with its prompt + the transcript
    so far (verbatim); then 3. Track `current_proposal` as a versioned edit list (v1,
    v2, …) and record which version each delegate accepted.
-4. **Run rounds 2+ by re-invoking each delegate with the full verbatim transcript**
-   (see the `agy` caveat above — there is no persistent channel, so each round is a
-   fresh `invoke_subagent` seeded with everything said so far, its private bundle, and
-   the current proposal version).
+4. **Run subsequent rounds:** if `send_message` is available to continue a delegate
+   by its `conversationId`, relay only the new verbatim transcript entries since its
+   last turn plus the current proposal version. Otherwise, re-invoke the delegate
+   fresh with the FULL verbatim transcript, its private bundle, and the current
+   proposal version.
 5. **Terminate:** convergence = every delegate accepted the *same* version. Round cap
    (4) without convergence → arbitrate: adopt the majority position per disputed edit,
    record unresolved disputes for the user. **Never silently pick a side where a
@@ -191,7 +192,7 @@ Your final message MUST be exactly one fenced JSON block and nothing else, match
 
 ## The Deliberation Record (write verbatim to spec-deliberation.md)
 
-Use `date +%Y-%m-%d`. Keep every section, even when empty (`_None._`).
+Use the current date (`YYYY-MM-DD`). Keep every section, even when empty (`_None._`).
 
 ```markdown
 # Spec Deliberation — {spec title}
@@ -237,7 +238,7 @@ Use `date +%Y-%m-%d`. Keep every section, even when empty (`_None._`).
 ## Red Flags
 - Full context to every delegate = clones; asymmetry is the whole point.
 - Round-1 unanimous acceptance with thin basis is sycophancy — re-prompt for a basis.
-- Verbatim relay is load-bearing; never paraphrase the transcript, and re-supply the FULL transcript each round (no persistent channel under `agy`).
+- Verbatim relay is load-bearing; never paraphrase the transcript. Continue the same delegate via `send_message`, or re-supply the FULL transcript plus its private bundle if re-invoking fresh.
 - Cap at 4 rounds; arbitrate after, escalate hard-constraint disputes.
 - The panel *built* the spec — consensus is not adversarial survival; run
   `spec-validator` after.

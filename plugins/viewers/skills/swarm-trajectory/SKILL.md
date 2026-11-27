@@ -1,6 +1,6 @@
 ---
 name: swarm-trajectory
-description: Compiles an interactive dark-mode HTML post-run report (.agents/swarm-trajectory.html) for native /swarm runs from AGY swarm board artifacts (swarm.json, members.json, board.jsonl) and member transcripts, detailing what each worker delivered, wall-clock vs swarm_wait time, where time and tokens went, and whether the result was verified.
+description: Compiles an interactive dark-mode HTML post-run report (.agents/swarm-trajectory.html) for native /swarm runs from AGY swarm board artifacts (swarm.json, members.json, board.jsonl) and member transcripts. Use when reviewing native /swarm deliverables, active vs swarm_wait time, token attribution, and verification status. Don't use for /teamwork subagent trees (use teamwork-trajectory), /boost runs (use boost-trajectory), or run_workflow scripts (use workflow-trajectory).
 tools:
   - run_command
   - read_file
