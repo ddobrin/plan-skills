@@ -68,13 +68,14 @@ The swarm's structure is declared in [`plugins/plan/graph.json`](./plugins/plan/
 
 ## 🚀 Quick Start & Installation
 
-This repository ships three AGY plugins under `plugins/`:
+This repository ships four AGY plugins under `plugins/`:
 - **`plugins/plan`** — Core planning swarm (14 skills + 13 custom agents)
 - **`plugins/viewers`** — Trajectory & timing viewers (`teamwork-trajectory`, `boost-trajectory`, `swarm-trajectory`, and `workflow-trajectory` skills)
 - **`plugins/modernize`** — Legacy modernization & domain extraction (`reverse_engineer` custom agent for Open Knowledge Format `okf/` bundles)
+- **`plugins/optimize`** — Multi-model prompt, skill, and custom subagent auditing (`prompt-audit` skill for Google Gemini, Anthropic Claude, and cross-model AGY setups)
 
 ### 1. Install as AGY Plugins (Recommended)
-> 📖 See [plugins/plan/README.md](./plugins/plan/README.md), [plugins/viewers/README.md](./plugins/viewers/README.md), and [plugins/modernize/README.md](./plugins/modernize/README.md) for details on each plugin's components.
+> 📖 See [plugins/plan/README.md](./plugins/plan/README.md), [plugins/viewers/README.md](./plugins/viewers/README.md), [plugins/modernize/README.md](./plugins/modernize/README.md), and [plugins/optimize/README.md](./plugins/optimize/README.md) for details on each plugin's components.
 
 #### From a Local Folder
 From the repository root, validate and install each plugin directory directly into AGY:
@@ -84,11 +85,13 @@ From the repository root, validate and install each plugin directory directly in
 agy plugin validate ./plugins/plan
 agy plugin validate ./plugins/viewers
 agy plugin validate ./plugins/modernize
+agy plugin validate ./plugins/optimize
 
 # Install plugins into ~/.gemini/config/plugins/
 agy plugin install ./plugins/plan
 agy plugin install ./plugins/viewers
 agy plugin install ./plugins/modernize
+agy plugin install ./plugins/optimize
 
 # Verify installed plugins and components
 agy plugin list
@@ -99,6 +102,7 @@ To update an already-installed local copy after pulling or editing files:
 agy plugin uninstall plan && agy plugin install ./plugins/plan
 agy plugin uninstall viewers && agy plugin install ./plugins/viewers
 agy plugin uninstall modernize && agy plugin install ./plugins/modernize
+agy plugin uninstall optimize && agy plugin install ./plugins/optimize
 ```
 
 > [!TIP]
@@ -114,20 +118,21 @@ cd plan-skills
 agy plugin install ./plugins/plan
 agy plugin install ./plugins/viewers
 agy plugin install ./plugins/modernize
+agy plugin install ./plugins/optimize
 ```
 
 ---
 
-### 2. Install as Loose Agents & Viewer Skills (Optional)
-> 📖 See [plugins/plan/agents/README.md](./plugins/plan/agents/README.md) and [plugins/modernize/README.md](./plugins/modernize/README.md) for agent references.
+### 2. Install as Loose Agents & Standalone Skills (Optional)
+> 📖 See [plugins/plan/agents/README.md](./plugins/plan/agents/README.md), [plugins/modernize/README.md](./plugins/modernize/README.md), and [plugins/optimize/README.md](./plugins/optimize/README.md) for component references.
 
-Antigravity CLI discovers custom agents as directories, each named after the agent and containing a single `agent.md` file (whose body acts as the system prompt and frontmatter specifies available tools). If you prefer loose installations instead of AGY plugins, you can copy the swarm/modernize agents and the viewer skills globally or workspace-locally.
+Antigravity CLI discovers custom agents as directories, each named after the agent and containing a single `agent.md` file (whose body acts as the system prompt and frontmatter specifies available tools). If you prefer loose installations instead of AGY plugins, you can copy the swarm/modernize agents and the standalone viewer/optimize skills globally or workspace-locally.
 
 > [!NOTE]
-> The `plan` skills are not installed loose: `starter` reads `graph.json` and `lib/graph/STATE.md` from the plugin root, so install them through the `plan` plugin above. The viewer skills and `modernize` agents are self-contained and work either way.
+> The `plan` skills are not installed loose: `starter` reads `graph.json` and `lib/graph/STATE.md` from the plugin root, so install them through the `plan` plugin above. The `viewers`, `optimize`, and `modernize` components are self-contained and work either way.
 
-#### Method A: Loose Global Agents & Viewer Skills
-This installs the roles and the viewer skills globally in AGY CLI, making them available across all of your projects:
+#### Method A: Loose Global Agents & Standalone Skills
+This installs the roles and standalone skills globally in AGY CLI, making them available across all of your projects:
 ```bash
 mkdir -p "$HOME/.gemini/config/agents" "$HOME/.gemini/config/skills"
 
@@ -137,16 +142,16 @@ for d in plugins/plan/agents/*/ plugins/modernize/agents/*/; do
   cp -R "$d" "$HOME/.gemini/config/agents/$name"
 done
 
-for d in plugins/viewers/skills/*/; do
+for d in plugins/viewers/skills/*/ plugins/optimize/skills/*/; do
   name=$(basename "$d")
   rm -rf "$HOME/.gemini/config/skills/$name"
   cp -R "$d" "$HOME/.gemini/config/skills/$name"
 done
 ```
 > [!IMPORTANT]
-> Always copy the **entire directory** (`cp -R`), not just individual files. Visual agents (`visual-architect`, `visual-product-owner`, `visual-implementation-recap`) carry bundled assets (such as `assets/template.html` and `references/`), and viewer skills (`teamwork-trajectory`, `boost-trajectory`, `swarm-trajectory`, `workflow-trajectory`) carry helper scripts next to their `generator.py`; these must remain relatively aligned inside their installation directories.
+> Always copy the **entire directory** (`cp -R`), not just individual files. Visual agents (`visual-architect`, `visual-product-owner`, `visual-implementation-recap`) carry bundled assets (such as `assets/template.html` and `references/`), viewer skills (`teamwork-trajectory`, `boost-trajectory`, `swarm-trajectory`, `workflow-trajectory`) carry helper scripts next to their `generator.py`, and `prompt-audit` carries `references/` and `scripts/surface_scan.py`; these must remain relatively aligned inside their installation directories.
 
-#### Method B: Project-Scoped (Workspace) Agents & Viewer Skills
+#### Method B: Project-Scoped (Workspace) Agents & Standalone Skills
 To make them available only within a specific project, copy them into `.agents/agents` and `.agents/skills`:
 ```bash
 mkdir -p ".agents/agents" ".agents/skills"
@@ -157,7 +162,7 @@ for d in plugins/plan/agents/*/ plugins/modernize/agents/*/; do
   cp -R "$d" ".agents/agents/$name"
 done
 
-for d in plugins/viewers/skills/*/; do
+for d in plugins/viewers/skills/*/ plugins/optimize/skills/*/; do
   name=$(basename "$d")
   rm -rf ".agents/skills/$name"
   cp -R "$d" ".agents/skills/$name"
@@ -200,3 +205,4 @@ Explore the underlying documentation for details on individual roles, lifecycle 
 * **State Schema (`state.json`):** The per-milestone state file and its field semantics are documented in [plugins/plan/lib/graph/STATE.md](./plugins/plan/lib/graph/STATE.md).
 * **Viewers Plugin (AGY CLI):** Trajectory and timing dashboard skills (`teamwork-trajectory`, `boost-trajectory`, `swarm-trajectory`, `workflow-trajectory`) are documented in [plugins/viewers/README.md](./plugins/viewers/README.md).
 * **Modernize Plugin (AGY CLI):** Legacy modernization and domain reverse-engineering (`reverse_engineer` custom agent for Open Knowledge Format `okf/` bundles) is documented in [plugins/modernize/README.md](./plugins/modernize/README.md).
+* **Optimize Plugin (AGY CLI):** Multi-model prompt, skill, and custom subagent auditing (`prompt-audit` skill with Google Gemini, Anthropic Claude, and AGY cross-model reference profiles) is documented in [plugins/optimize/README.md](./plugins/optimize/README.md).

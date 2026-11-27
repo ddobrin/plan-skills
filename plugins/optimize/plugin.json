@@ -1,0 +1,5 @@
+{
+  "name": "optimize",
+  "description": "Prompt, skill, and custom subagent auditing and model-upgrade optimization skills for Antigravity (AGY CLI)",
+  "version": "1.0.0"
+}
