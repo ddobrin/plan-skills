@@ -72,7 +72,7 @@ This repository ships four AGY plugins under `plugins/`:
 - **`plugins/plan`** — Core planning swarm (14 skills + 13 custom agents)
 - **`plugins/viewers`** — Trajectory & timing viewers (`teamwork-trajectory`, `boost-trajectory`, `swarm-trajectory`, and `workflow-trajectory` skills)
 - **`plugins/modernize`** — Legacy modernization & domain extraction (`reverse_engineer` custom agent for Open Knowledge Format `okf/` bundles)
-- **`plugins/optimize`** — Multi-model prompt, skill, and custom subagent auditing (`prompt-audit` skill for Google Gemini, Anthropic Claude, and cross-model AGY setups)
+- **`plugins/optimize`** — Multi-model prompt, subagent, and LLM latency optimization (`prompt-audit` and `latency-optimize` skills for Google Gemini 1P, Anthropic Claude 3P, and cross-model AGY setups)
 
 ### 1. Install as AGY Plugins (Recommended)
 > 📖 See [plugins/plan/README.md](./plugins/plan/README.md), [plugins/viewers/README.md](./plugins/viewers/README.md), [plugins/modernize/README.md](./plugins/modernize/README.md), and [plugins/optimize/README.md](./plugins/optimize/README.md) for details on each plugin's components.
@@ -149,7 +149,7 @@ for d in plugins/viewers/skills/*/ plugins/optimize/skills/*/; do
 done
 ```
 > [!IMPORTANT]
-> Always copy the **entire directory** (`cp -R`), not just individual files. Visual agents (`visual-architect`, `visual-product-owner`, `visual-implementation-recap`) carry bundled assets (such as `assets/template.html` and `references/`), viewer skills (`teamwork-trajectory`, `boost-trajectory`, `swarm-trajectory`, `workflow-trajectory`) carry helper scripts next to their `generator.py`, and `prompt-audit` carries `references/` and `scripts/surface_scan.py`; these must remain relatively aligned inside their installation directories.
+> Always copy the **entire directory** (`cp -R`), not just individual files. Visual agents (`visual-architect`, `visual-product-owner`, `visual-implementation-recap`) carry bundled assets (such as `assets/template.html` and `references/`), viewer skills (`teamwork-trajectory`, `boost-trajectory`, `swarm-trajectory`, `workflow-trajectory`) carry helper scripts next to their `generator.py`, and `optimize` skills (`prompt-audit`, `latency-optimize`) carry `references/` and pre-scanner scripts (`scripts/surface_scan.py`, `scripts/latency_scan.py`); these must remain relatively aligned inside their installation directories.
 
 #### Method B: Project-Scoped (Workspace) Agents & Standalone Skills
 To make them available only within a specific project, copy them into `.agents/agents` and `.agents/skills`:
@@ -205,4 +205,4 @@ Explore the underlying documentation for details on individual roles, lifecycle 
 * **State Schema (`state.json`):** The per-milestone state file and its field semantics are documented in [plugins/plan/lib/graph/STATE.md](./plugins/plan/lib/graph/STATE.md).
 * **Viewers Plugin (AGY CLI):** Trajectory and timing dashboard skills (`teamwork-trajectory`, `boost-trajectory`, `swarm-trajectory`, `workflow-trajectory`) are documented in [plugins/viewers/README.md](./plugins/viewers/README.md).
 * **Modernize Plugin (AGY CLI):** Legacy modernization and domain reverse-engineering (`reverse_engineer` custom agent for Open Knowledge Format `okf/` bundles) is documented in [plugins/modernize/README.md](./plugins/modernize/README.md).
-* **Optimize Plugin (AGY CLI):** Multi-model prompt, skill, and custom subagent auditing (`prompt-audit` skill with Google Gemini, Anthropic Claude, and AGY cross-model reference profiles) is documented in [plugins/optimize/README.md](./plugins/optimize/README.md).
+* **Optimize Plugin (AGY CLI):** Multi-model prompt, subagent, and LLM latency optimization (`prompt-audit` and `latency-optimize` skills with Google Gemini 1P, Anthropic Claude 3P, and AGY reference profiles) is documented in [plugins/optimize/README.md](./plugins/optimize/README.md).
