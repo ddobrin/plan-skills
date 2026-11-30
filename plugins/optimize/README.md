@@ -1,26 +1,28 @@
 # `optimize` Plugin Skills
 
-Multi-model prompt, skill, subagent, and LLM latency optimization skills for **Google Antigravity CLI (AGY CLI)** across **Google Gemini (1P)** and **Anthropic Claude (3P)** models.
+Multi-model prompt, skill, subagent, LLM latency, and code simplification skills for **Google Antigravity CLI (AGY CLI)** across **Google Gemini (1P)** and **Anthropic Claude (3P)** models.
 
 ## Credits & Attribution
 
 - **`prompt-audit` concept & framing:** Lance Martin — [`x.com/RLanceMartin/status/2095170001175199771`](https://x.com/RLanceMartin/status/2095170001175199771)
 - **`prompt-audit` open-source foundation adapted for multi-model AGY:** Anthropic [`skills/claude-api/shared/prompt-audit.md`](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md)
 - **`latency-optimize` methodology adapted for 1P Gemini, 3P Claude & AGY surfaces:** Anthropic [`claude-cookbooks/latency_optimization/latency_optimization.ipynb`](https://github.com/anthropics/claude-cookbooks/blob/main/latency_optimization/latency_optimization.ipynb) and Google Gemini API documentation ([`aistudio.google.com/docs/latest-model`](https://aistudio.google.com/docs/latest-model))
+- **`simplify` lineage:** Adapted and modernized from `plugins/plan/skills/simplifier` for standalone cross-model use in AGY across 1P Gemini and 3P Claude sessions
 
 ---
 
-## Choosing Between `prompt-audit` and `latency-optimize`
+## Choosing Between `prompt-audit`, `latency-optimize`, and `simplify`
 
-The two skills in `optimize` are complementary and non-overlapping—use them together or independently depending on the bottleneck:
+The three skills in `optimize` are complementary and non-overlapping—use them together or independently depending on the bottleneck:
 
-| Dimension | `prompt-audit` | `latency-optimize` |
-|---|---|---|
-| **Primary goal** | **Model-and-project fit** — remove dated prompting cruft, stale repo facts, instruction conflicts, and breaking API fossils | **Actual & perceived speed** — diagnose and cut TTFT, TPOT/OTPS, E2E TTLT, tail latency (`p99`), and blank-screen wait |
-| **Core question** | *"Does every instruction still fit the current model and match repo reality?"* | *"Where do wall-clock seconds go (`calls × TTFT + tokens / OTPS + overhead`), and what clears the quality floor fastest?"* |
-| **Primary levers** | Pressure-language cleanup, CoT scaffold removal, repo-fact verification, cross-file conflict resolution, tool-contract precision, API `400` fossil fixes | Prefix caching & pre-warming, server-side state (Interactions API / Message Threads), prefetch & bigger pages, parallel tool/subagent fan-out, background compaction, structured/compact outputs, thinking/effort tuning, model tiering & fast modes, paired `p99` stops+signals, streaming & thinking-progress UX |
-| **Deliverables** | Confidence-ranked Audit Report + Selective Unified Proposed Diff | Ranked Latency Audit Report + Selective Unified Proposed Diff + TTFT/TPOT/E2E Benchmark & Quality-Gate Verification Plan |
-| **Optional pre-scanner** | `skills/prompt-audit/scripts/surface_scan.py` | `skills/latency-optimize/scripts/latency_scan.py` |
+| Dimension | `prompt-audit` | `latency-optimize` | `simplify` |
+|---|---|---|---|
+| **Primary goal** | **Model-and-project fit** — remove dated prompting cruft, stale repo facts, instruction conflicts, and breaking API fossils | **Actual & perceived speed** — diagnose and cut TTFT, TPOT/OTPS, E2E TTLT, tail latency (`p99`), and blank-screen wait | **Code clarity & maintainability** — reduce cognitive complexity, nesting, and redundant indirection with strict behavioral preservation |
+| **Core question** | *"Does every instruction still fit the current model and match repo reality?"* | *"Where do wall-clock seconds go (`calls × TTFT + tokens / OTPS + overhead`), and what clears the quality floor fastest?"* | *"Can this code be expressed more clearly and idiomatically with identical observable behavior and passing checks?"* |
+| **Default mode** | Audit-first, propose-only diff | Audit-first, propose-only diff + benchmark plan | Applies minimal verified edits in place (or propose-only diff when asked); never commits |
+| **Primary levers** | Pressure-language cleanup, CoT scaffold removal, repo-fact verification, cross-file conflict resolution, tool-contract precision, API `400` fossil fixes | Prefix caching & pre-warming, server-side state (Interactions API / Message Threads), prefetch & bigger pages, parallel tool/subagent fan-out, background compaction, structured/compact outputs, thinking/effort tuning, model tiering & fast modes, paired `p99` stops+signals, streaming & thinking-progress UX | Guard clauses / early returns, eliminating nested ternaries & control-flow flags, removing dead code & hollow wrappers, cohesive helper extraction, local style & typing alignment, equivalence verification |
+| **Deliverables** | Confidence-ranked Audit Report + Selective Unified Proposed Diff | Ranked Latency Audit Report + Selective Unified Proposed Diff + TTFT/TPOT/E2E Benchmark & Quality-Gate Verification Plan | Verified in-place edits (or dry-run diff) + Scope, Changes, Verification & Flagged Issues summary |
+| **Optional pre-scanner** | `skills/prompt-audit/scripts/surface_scan.py` | `skills/latency-optimize/scripts/latency_scan.py` | None (uses `git diff` and the repository's native linters, type-checkers, and test runners) |
 
 ---
 
@@ -65,6 +67,14 @@ Non-interactively audits LLM application code (Google Gemini 1P and Anthropic Cl
 - **Optional pre-scanner (`scripts/latency_scan.py`):** Stdlib-only Python helper (no symlinks, strict secret exclusions, AST-backed Python/`run_workflow` data-dependency & loop checks, JS/TS/Go/Markdown lexer) that inventories latency surfaces and surfaces `L1`–`L6` candidate hits with exact `file:line` coordinates.
 - **Triggers:** `"/latency-optimize"`, `"optimize latency"`, `"reduce TTFT / TTLT / p90 / p99"`, `"why is this agent or workflow slow"`, `"add streaming, caching, prefetch, or parallel fan-out"`, `"tune thinking_level / effort / fast mode"`, `"design a latency benchmark plan"`.
 
+### 3. `simplify` — Behavior-Preserving Code Refactoring
+Refines source code for clarity, shallow control flow, local consistency, and long-term maintainability while strictly preserving observable runtime behavior, public interfaces, and passing verification checks across 1P Gemini and 3P Claude sessions.
+
+- **Default scope & execution:** Targets explicitly named files/symbols or defaults to uncommitted changes (unstaged and staged `git diff`). Applies minimal, verified edits in place by default (or emits a proposed unified diff when asked for a review-only / dry-run pass), leaves clean code untouched, and never runs `git commit` or `git push`.
+- **Behavioral equivalence & Keep List discipline:** Preserves return values, error types/messages, side-effect order, mutation/aliasing, lazy evaluation, concurrency boundaries, public APIs, and performance invariants. Separates refactoring from feature work or silent bug fixes (reporting latent bugs under **Flagged Issues**), and never weakens or skips tests to make a refactor pass.
+- **On-demand equivalence reference ([`references/equivalence-and-patterns.md`](./skills/simplify/references/equivalence-and-patterns.md)):** Loaded selectively for stateful, concurrent, error-heavy, or language-subtle refactors—covering cross-language traps (Python, JS/TS, Go, Java/Kotlin, Rust/C++) and canonical simplification patterns vs. over-simplification traps without adding latency to simple cleanups.
+- **Triggers:** `"/simplify"`, `"simplify code"`, `"clean up this diff"`, `"refactor for clarity"`, `"reduce nesting or cognitive complexity"`, `"remove dead code or redundant abstractions"`.
+
 ---
 
 ## Directory Layout
@@ -85,18 +95,22 @@ plugins/optimize/
     │   │   └── surface_scan.py                     # Optional stdlib-only inventory & prompt signal scanner
     │   └── tests/
     │       └── test_surface_scan.py                # Unit test suite for surface_scan.py
-    └── latency-optimize/
-        ├── SKILL.md                                # Lean 8-step latency audit engine, guardrails & contracts (<24 KB)
-        ├── references/
-        │   ├── latency-fundamentals.md             # Latency equation, L1–L6 lever catalog, OTPS paradox, Stop+Signal p99
-        │   ├── google-gemini.md                    # 1P Gemini 4 / 3.x / Decision 1 latency & streaming profile
-        │   ├── anthropic-claude.md                 # 3P Claude 5.5 / 4.6+ latency, fast mode, caching & threads profile
-        │   ├── agy-surfaces.md                     # AGY rules, skills, subagent tiering & run_workflow parallelism
-        │   └── benchmark-verification.md           # Eval-first quality gate, instrumentation, hill-climb & bootstrap stats
-        ├── scripts/
-        │   └── latency_scan.py                     # Optional stdlib-only AST + lexer latency pre-scanner
-        └── tests/
-            └── test_latency_scan.py                # Unit test suite for latency_scan.py
+    ├── latency-optimize/
+    │   ├── SKILL.md                                # Lean 8-step latency audit engine, guardrails & contracts (<24 KB)
+    │   ├── references/
+    │   │   ├── latency-fundamentals.md             # Latency equation, L1–L6 lever catalog, OTPS paradox, Stop+Signal p99
+    │   │   ├── google-gemini.md                    # 1P Gemini 4 / 3.x / Decision 1 latency & streaming profile
+    │   │   ├── anthropic-claude.md                 # 3P Claude 5.5 / 4.6+ latency, fast mode, caching & threads profile
+    │   │   ├── agy-surfaces.md                     # AGY rules, skills, subagent tiering & run_workflow parallelism
+    │   │   └── benchmark-verification.md           # Eval-first quality gate, instrumentation, hill-climb & bootstrap stats
+    │   ├── scripts/
+    │   │   └── latency_scan.py                     # Optional stdlib-only AST + lexer latency pre-scanner
+    │   └── tests/
+    │       └── test_latency_scan.py                # Unit test suite for latency_scan.py
+    └── simplify/
+        ├── SKILL.md                                # Lean 5-step behavior-preserving refactoring engine & Keep List (<24 KB)
+        └── references/
+            └── equivalence-and-patterns.md         # On-demand cross-language equivalence traps & refactoring patterns
 ```
 
 ---
@@ -131,19 +145,19 @@ agy plugin install ./plugins/optimize
 ```
 
 ### 2. Install as Loose Skills (Optional)
-Both `prompt-audit` and `latency-optimize` are self-contained inside their folders. Always copy the **entire directory** (`cp -R`) so `references/` and `scripts/` remain aligned next to `SKILL.md`:
+All three skills (`prompt-audit`, `latency-optimize`, and `simplify`) are self-contained inside their folders. Always copy the **entire directory** (`cp -R`) so `references/` and optional `scripts/` remain aligned next to `SKILL.md`:
 
 ```bash
 # Global loose install
 mkdir -p "$HOME/.gemini/config/skills"
-for s in prompt-audit latency-optimize; do
+for s in prompt-audit latency-optimize simplify; do
   rm -rf "$HOME/.gemini/config/skills/$s"
   cp -R "plugins/optimize/skills/$s" "$HOME/.gemini/config/skills/$s"
 done
 
 # Or project-scoped loose install
 mkdir -p ".agents/skills"
-for s in prompt-audit latency-optimize; do
+for s in prompt-audit latency-optimize simplify; do
   rm -rf ".agents/skills/$s"
   cp -R "plugins/optimize/skills/$s" ".agents/skills/$s"
 done
@@ -173,6 +187,14 @@ done
   `Run /latency-optimize targeting claude-opus-5-5 on src/support_bot/ and design a quality-gated benchmark plan for caching, prefetch, effort, and fast mode.`
 - **Apply zero-tradeoff Clear Wins only:**
   `Run /latency-optimize on src/llm/ and apply only the Clear Win fixes (streaming, cache stability, timeouts); keep model/effort changes proposed-only.`
+
+#### `simplify`
+- **Clean up your current uncommitted diff:**
+  `Run /simplify on my current changes to flatten nesting, remove redundant helpers, and verify tests pass.`
+- **Refactor a specific file or module for clarity:**
+  `Run /simplify on src/billing/reconciler.py to reduce cognitive complexity while preserving exact behavior.`
+- **Dry-run / review-only suggestions:**
+  `Run /simplify on src/parser/ in review-only mode and propose a unified diff without editing files.`
 
 ### Optional Pre-Scanner CLIs
 Run either deterministic pre-scanner directly from any repository root (read-only, never touches secrets or symlinks):

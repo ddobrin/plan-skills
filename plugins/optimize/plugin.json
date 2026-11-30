@@ -1,5 +1,5 @@
 {
   "name": "optimize",
-  "description": "Multi-model prompt, skill, subagent, and LLM latency optimization skills (prompt-audit and latency-optimize) for Antigravity (AGY CLI) across Google Gemini (1P) and Anthropic Claude (3P)",
+  "description": "Multi-model prompt, skill, subagent, LLM latency, and code simplification skills (prompt-audit, latency-optimize, and simplify) for Antigravity (AGY CLI) across Google Gemini (1P) and Anthropic Claude (3P)",
   "version": "1.0.0"
 }
